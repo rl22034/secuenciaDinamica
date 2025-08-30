@@ -54,6 +54,20 @@ Test(SecuenciaDinamicaTest, testGetAtSecuenciaDinamica) {
     cr_assert_eq(valor2, dato2);
     cr_assert_eq(valor3, dato3);
 }
+Test(SecuenciaDinamicaTest, testGetLastSecuenciaDinamica) {
+    SECUENCIA_DINAMICA *seq = nueva_secuencia_dinamica(sizeof(int));
+    int dato1 = 2;
+    int dato2 = 3;
+    int dato3 = 4;
+
+    push_secuencia_dinamica(seq, &dato1);
+    push_secuencia_dinamica(seq, &dato2);
+    push_secuencia_dinamica(seq, &dato3);
+
+    int valor3 = *((int *)get_at_secuencia_dinamica(seq,2));
+    cr_assert_eq(valor3, dato3);
+
+}
 // Test único y completo para insert_at
 Test(SecuenciaDinamicaTest, testInsertAtSecuenciaDinamica) {
     SECUENCIA_DINAMICA *seq = nueva_secuencia_dinamica(sizeof(int));
@@ -64,24 +78,24 @@ Test(SecuenciaDinamicaTest, testInsertAtSecuenciaDinamica) {
     int dato3 = 30;
     int dato4 = 15; // Para insertar en el medio
 
-    // 1. Insertar en lista vacía (posición 0)
+    // Insertar en lista vacía (posición 0)
     insert_at_secuencia_dinamica(seq, &dato1, 0);
     cr_assert_eq(tamanio_secuencia_dinamica(seq), 1);
     cr_assert_eq(*((int *) get_at_secuencia_dinamica(seq, 0)), 10);
 
-    // 2. Insertar al final
+    // Insertar al final
     insert_at_secuencia_dinamica(seq, &dato2, 1);
     cr_assert_eq(tamanio_secuencia_dinamica(seq), 2);
     cr_assert_eq(*((int *) get_at_secuencia_dinamica(seq, 1)), 20);
 
-    // 3. Insertar al inicio (debe quedar: 30, 10, 20)
+    // Insertar al inicio (debe quedar: 30, 10, 20)
     insert_at_secuencia_dinamica(seq, &dato3, 0);
     cr_assert_eq(tamanio_secuencia_dinamica(seq), 3);
     cr_assert_eq(*((int *) get_at_secuencia_dinamica(seq, 0)), 30);
     cr_assert_eq(*((int *) get_at_secuencia_dinamica(seq, 1)), 10);
     cr_assert_eq(*((int *) get_at_secuencia_dinamica(seq, 2)), 20);
 
-    // 4. Insertar en el medio (debe quedar: 30, 15, 10, 20)
+    // Insertar en el medio (debe quedar: 30, 15, 10, 20)
     insert_at_secuencia_dinamica(seq, &dato4, 1);
     cr_assert_eq(tamanio_secuencia_dinamica(seq), 4);
     cr_assert_eq(*((int *) get_at_secuencia_dinamica(seq, 0)), 30);
@@ -89,7 +103,7 @@ Test(SecuenciaDinamicaTest, testInsertAtSecuenciaDinamica) {
     cr_assert_eq(*((int *) get_at_secuencia_dinamica(seq, 2)), 10);
     cr_assert_eq(*((int *) get_at_secuencia_dinamica(seq, 3)), 20);
 
-    // 5. Test de validaciones (no deben cambiar el tamaño)
+    // Test de validaciones (no deben cambiar el tamaño)
     int tamanio_antes = tamanio_secuencia_dinamica(seq);
     insert_at_secuencia_dinamica(NULL, &dato1, 0);        // seq NULL
     insert_at_secuencia_dinamica(seq, NULL, 0);           // dato NULL

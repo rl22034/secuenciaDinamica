@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <criterion/criterion.h>
 
 SECUENCIA_DINAMICA *nueva_secuencia_dinamica(int tamanio_dato) {
     // Validar parámetros
@@ -17,7 +18,7 @@ SECUENCIA_DINAMICA *nueva_secuencia_dinamica(int tamanio_dato) {
 
     if (salida != NULL) {
         // Inicializar todos los campos
-        salida->capacidad = 10; // Límite máximo de elementos
+       // salida->capacidad = 10; // Límite máximo de elementos
         salida->tamanio_dato = tamanio_dato; // Tamaño de cada dato
         salida->tamanio = 0; // Empieza vacía (sin elementos)
         salida->HEAD = NULL; // No hay primer elemento
@@ -69,7 +70,6 @@ void push_secuencia_dinamica(SECUENCIA_DINAMICA *seq, void *dato) {
                 }
                 seq->tamanio++;
             } else {
-                free(nuevo_nodo);
             }
         }
     }
@@ -144,4 +144,66 @@ void insert_at_secuencia_dinamica(SECUENCIA_DINAMICA *seq, void *dato, int posic
     }
 }
 
+void delete_first_secuencia_dinamica(SECUENCIA_DINAMICA *seq) {
+    if (seq != NULL && seq->HEAD != NULL) {
+        TUPLA_DINAMICA *nodo_eliminar = seq->HEAD;
+        seq->HEAD = nodo_eliminar->next;
+        if (seq->TAIL == nodo_eliminar) {
+            seq->TAIL = NULL;
+        }
+        free(nodo_eliminar->dato);
+        free(nodo_eliminar);
+        seq->tamanio--;
+    }
+}
 
+void delete_last_secuencia_dinamica(SECUENCIA_DINAMICA* seq) {
+    if (seq != NULL && seq->HEAD != NULL) {
+        if (seq->HEAD->next == NULL) {
+            free(seq->HEAD->dato);
+            free(seq->HEAD);
+            seq->HEAD = NULL;
+            seq->TAIL = NULL;
+            seq->tamanio--;
+            return;
+        }
+
+        TUPLA_DINAMICA *actual = seq->HEAD;
+        while (actual->next->next) {
+            actual = actual->next;
+        }
+
+        // Ahora actual es el penúltimo, actual->next es el último
+        TUPLA_DINAMICA *ultimo = actual->next;
+        free(ultimo->dato);
+        free(ultimo);
+
+        actual->next = NULL;
+        seq->TAIL = actual;
+        seq->tamanio--;
+    }
+}
+
+void delete_at_secuencia_dinamica(SECUENCIA_DINAMICA* seq, int posicion) {
+    if (seq != NULL && seq->HEAD != NULL && posicion >= 0 && posicion < seq->tamanio) {
+        if (posicion == 0) {
+            delete_first_secuencia_dinamica(seq);
+            return;
+        }else if (posicion == seq->tamanio) {
+            delete_last_secuencia_dinamica(seq);
+            return;
+        }else {
+            TUPLA_DINAMICA *actual = seq->HEAD;
+            for (int i = 0; i < posicion - 1; i++) {
+                actual = actual->next;
+            }
+            TUPLA_DINAMICA *eliminar = actual->next;
+            actual->next = eliminar->next;
+
+            free(eliminar->dato);
+            free(eliminar);
+            seq->tamanio--;
+
+        }
+    }
+}

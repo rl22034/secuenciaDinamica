@@ -11,7 +11,7 @@ typedef struct tupla_dinamica_struct {
 } TUPLA_DINAMICA;
 
 typedef  struct secuencia_dinamica_struct {
-    int capacidad; //la capacidad lo que tiene disponible el espacio de memoria
+    //int capacidad; //la capacidad lo que tiene disponible el espacio de memoria
     int tamanio_dato;//cuanto mide cada dato ingresado
     int tamanio;//el espcacio de memoria que tiene ocupado
     TUPLA_DINAMICA *HEAD;
@@ -24,15 +24,20 @@ SECUENCIA_DINAMICA* nueva_secuencia_dinamica(int);
 
 int tamanio_secuencia_dinamica(SECUENCIA_DINAMICA*);
 
-void liberar_secuencia_dinamica(SECUENCIA_DINAMICA *seq);
+void liberar_secuencia_dinamica(SECUENCIA_DINAMICA*);
 
 void push_secuencia_dinamica(SECUENCIA_DINAMICA*, void*);
 
 void insert_at_secuencia_dinamica(SECUENCIA_DINAMICA*, void*, int);
 
-void* get_at_secuencia_dinamica(SECUENCIA_DINAMICA*, int);
+void *get_at_secuencia_dinamica(SECUENCIA_DINAMICA*, int);
 
-void *get_last_secuencia_dinamica(SECUENCIA_DINAMICA *seq);
+void *get_last_secuencia_dinamica(SECUENCIA_DINAMICA*);
 
+void delete_first_secuencia_dinamica(SECUENCIA_DINAMICA*);
+
+void delete_last_secuencia_dinamica(SECUENCIA_DINAMICA*);
+
+void delete_at_secuencia_dinamica(SECUENCIA_DINAMICA*, int);
 
 #endif //UNTITLED_SECUENCIA_DINAMICA_H

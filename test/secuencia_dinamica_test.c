@@ -5,12 +5,16 @@
 #include <criterion/criterion.h>
 #include <stdlib.h>
 #include <stddef.h>
-
 #include <stdio.h>
 
 Test(SecuenciaDinamicaTest, testNuevaSecuenciaDinamica) {
     SECUENCIA_DINAMICA* seq = nueva_secuencia_dinamica(sizeof(int));
-    cr_assert_eq(seq->capacidad, 10);
+    //cr_assert_eq(seq->capacidad, 10);
+
+    cr_assert_eq(seq->tamanio_dato, sizeof(int));
+    cr_assert_eq(seq->tamanio, 0);
+    cr_assert_eq(seq->HEAD, NULL);
+    cr_assert_eq(seq->TAIL, NULL);
     cr_assert(seq!=NULL);
     free(seq);
 }
@@ -53,8 +57,24 @@ Test(SecuenciaDinamicaTest, testGetAtSecuenciaDinamica) {
     cr_assert_eq(valor1, dato1);
     cr_assert_eq(valor2, dato2);
     cr_assert_eq(valor3, dato3);
+    liberar_secuencia_dinamica(seq);
 }
-// Test único y completo para insert_at
+
+Test(SecuenciaDinamicaTest, testGetLastSecuenciaDinamica) {
+    SECUENCIA_DINAMICA *seq = nueva_secuencia_dinamica(sizeof(int));
+    int dato1 = 2;
+    int dato2 = 3;
+    int dato3 = 4;
+
+    push_secuencia_dinamica(seq, &dato1);
+    push_secuencia_dinamica(seq, &dato2);
+    push_secuencia_dinamica(seq, &dato3);
+
+    int valor3 = *((int *)get_at_secuencia_dinamica(seq,2));
+    cr_assert_eq(valor3, dato3);
+    liberar_secuencia_dinamica(seq);
+}
+
 Test(SecuenciaDinamicaTest, testInsertAtSecuenciaDinamica) {
     SECUENCIA_DINAMICA *seq = nueva_secuencia_dinamica(sizeof(int));
 
@@ -96,6 +116,93 @@ Test(SecuenciaDinamicaTest, testInsertAtSecuenciaDinamica) {
     insert_at_secuencia_dinamica(seq, &dato1, -1);        // posición negativa
     insert_at_secuencia_dinamica(seq, &dato1, 10);        // posición fuera de rango
     cr_assert_eq(tamanio_secuencia_dinamica(seq), tamanio_antes);
+
+    liberar_secuencia_dinamica(seq);
+}
+
+Test(SecuenciaDinamicaTest, testdeleteFirstSUnElementoecuencia) {
+
+    SECUENCIA_DINAMICA *seq = nueva_secuencia_dinamica(sizeof(int));
+    int dato = 42;
+
+    push_secuencia_dinamica(seq, &dato);
+    delete_first_secuencia_dinamica(seq);
+
+    cr_assert_eq(tamanio_secuencia_dinamica(seq), 0);
+    cr_assert_null(seq->HEAD);
+    cr_assert_null(seq->TAIL);
+    cr_assert_null(get_at_secuencia_dinamica(seq, 0));
+
+    liberar_secuencia_dinamica(seq);
+}
+Test(SecuenciaDinamicaTest, testdeleteFirstuencia) {
+    SECUENCIA_DINAMICA *seq = nueva_secuencia_dinamica(sizeof(int));
+    int dato1 = 2;
+    int dato2 = 3;
+    int dato3 = 4;
+
+    push_secuencia_dinamica(seq, &dato1);
+    push_secuencia_dinamica(seq, &dato2);
+    push_secuencia_dinamica(seq, &dato3);
+
+    delete_first_secuencia_dinamica(seq);
+    cr_assert_eq(tamanio_secuencia_dinamica(seq), 2);
+    int valor1 = *((int *)get_at_secuencia_dinamica(seq,0));
+    int valor2 = *((int *)get_at_secuencia_dinamica(seq,1));
+
+    cr_assert_eq(valor1, dato2);
+    cr_assert_eq(valor2, dato3);
+    liberar_secuencia_dinamica(seq);
+
+}
+Test(SecuenciaDinamicaTest, testDeleteLastMultiplesElementos) {
+    SECUENCIA_DINAMICA *seq = nueva_secuencia_dinamica(sizeof(int));
+    int dato1 = 2;
+    int dato2 = 3;
+    int dato3 = 4;
+
+    push_secuencia_dinamica(seq, &dato1);
+    push_secuencia_dinamica(seq, &dato2);
+    push_secuencia_dinamica(seq, &dato3);
+
+    delete_last_secuencia_dinamica(seq);
+    cr_assert_eq(tamanio_secuencia_dinamica(seq), 2);
+    int valor1 = *((int *)get_at_secuencia_dinamica(seq,0));
+    int valor2 = *((int *)get_at_secuencia_dinamica(seq,1));
+
+    cr_assert_eq(valor1, dato1);
+    cr_assert_eq(valor2, dato2);
+    liberar_secuencia_dinamica(seq);
+}
+
+Test(SecuenciaDinamicaTest, testDeleteLastUnElemento) {
+    SECUENCIA_DINAMICA *seq = nueva_secuencia_dinamica(sizeof(int));
+    int dato1 = 42;
+
+    push_secuencia_dinamica(seq, &dato1);
+    delete_last_secuencia_dinamica(seq);
+
+    cr_assert_eq(tamanio_secuencia_dinamica(seq), 0);
+    cr_assert_null(seq->HEAD);
+    cr_assert_null(seq->TAIL);
+    cr_assert_null(get_at_secuencia_dinamica(seq, 0));
+
+    liberar_secuencia_dinamica(seq);
+}
+
+Test(SecuenciaDinamicaTest, testDeleteAtIntermedio) {
+    SECUENCIA_DINAMICA *seq = nueva_secuencia_dinamica(sizeof(int));
+    int datos[] = {10, 20, 30, 40};
+
+    for(int i = 0; i < 4; i++) {
+        push_secuencia_dinamica(seq, &datos[i]);
+    }
+
+    delete_at_secuencia_dinamica(seq, 1);
+    cr_assert_eq(tamanio_secuencia_dinamica(seq), 3);
+    cr_assert_eq(*((int *)get_at_secuencia_dinamica(seq, 0)), 10);
+    cr_assert_eq(*((int *)get_at_secuencia_dinamica(seq, 1)), 30);
+    cr_assert_eq(*((int *)get_at_secuencia_dinamica(seq, 2)), 40);
 
     liberar_secuencia_dinamica(seq);
 }
